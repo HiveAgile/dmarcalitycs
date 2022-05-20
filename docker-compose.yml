@@ -1,0 +1,63 @@
+version: '3.5'
+
+networks:
+    internal: {}
+    web:
+        external: true
+
+services:
+  parsedmarc:
+    env_file: .env
+    build: 
+      context: ./build/parsedmarc/
+      args:
+        - IMAPSERVER=${IMAPSERVER}
+        - ACCOUNT=${ACCOUNT}
+        - PASSWORD=${PASSWORD}
+    command: parsedmarc -c /etc/parsedmarc.ini 
+    depends_on:
+      - elasticsearch
+    restart: on-failure
+    networks:
+      - internal
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.9.1
+    environment:
+      - discovery.type=single-node
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "curl","-s" ,"-f", "http://localhost:9200/_cat/health"]
+      interval: 1m
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  grafana:
+    build: ./build/grafana/
+    user: root
+    environment:
+      GF_INSTALL_PLUGINS: grafana-piechart-panel,grafana-worldmap-panel
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+    expose:
+      - 80
+      - 443
+    networks:
+      - internal
+      - web
+    env_file: .env
+    labels:
+     # Caddy
+     caddy: ${DMARCALITYCS_HOST}
+     caddy.reverse_proxy: "{{upstreams 3000}}"
+     # Traefik
+     traefik.enable: 'true'
+     traefik.frontend.rule: "Host:${DMARCALITYCS_HOST}"
+     traefik.port: '3000'
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
