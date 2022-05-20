@@ -37,6 +37,10 @@ PASSWORD=lapassword
 
 Está variable indica el subdominio donde estará funcionando **DMARCAlitycs**, recuerda apuntar previamente el registro DNS de tipo A para que te funcione.
 
+### `IMAP ACCOUNT`
+
+En la sección de configuración de IMAP deberás añadir los datos de acceso a tu cuenta de correo.
+
 ## USO
 
 Una vez editado el fichero `.env` puesdes ejecutar el contenedor como normalmente.
