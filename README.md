@@ -86,7 +86,7 @@ Valor TXT a añadir para reports@**hiveagile.club** dominio **dominio.com**
 
 
 
-Donde **dominio.com** se valida en **dominio.com**._report.\_dmarc.hitachi.club
+Donde **dominio.com** se valida en **dominio.com**._report.\_dmarc.hiveagile.club
 
 ![image-20220520172308051](https://tva1.sinaimg.cn/large/e6c9d24egy1h2fa8r3zzqj21p00t8tbx.jpg)
 
