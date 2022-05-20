@@ -42,7 +42,7 @@ Está variable indica el subdominio donde estará funcionando **DMARCAlitycs**, 
 Una vez editado el fichero `.env` puesdes ejecutar el contenedor como normalmente.
 
 ```
-cd /root/containers/wirow
+cd /root/containers/dmarcalitycs
 docker-compose build
 docker-compose up -d
 ```
